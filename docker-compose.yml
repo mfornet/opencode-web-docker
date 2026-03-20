@@ -1,0 +1,27 @@
+services:
+  opencode-web:
+    image: ghcr.io/anomalyco/opencode:latest
+    container_name: opencode-web
+    restart: unless-stopped
+    working_dir: /workspace
+    command: ['web', '--hostname', '0.0.0.0', '--port', '4096']
+    ports:
+      - "127.0.0.1:4096:4096"
+    environment:
+      OPENCODE_SERVER_USERNAME: ${OPENCODE_SERVER_USERNAME:-opencode}
+      OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GOOGLE_GENERATIVE_AI_API_KEY: ${GOOGLE_GENERATIVE_AI_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - ${OPENCODE_PROJECT_DIR}:/workspace
+      - opencode-config:/root/.config/opencode
+      - opencode-share:/root/.local/share/opencode
+      - opencode-state:/root/.local/state/opencode
+
+volumes:
+  opencode-config:
+  opencode-share:
+  opencode-state:
