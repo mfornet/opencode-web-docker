@@ -9,8 +9,8 @@ services:
     entrypoint: ["/usr/local/bin/docker-entrypoint.sh"]
     working_dir: /workspace
     command: ['web', '--hostname', '0.0.0.0', '--port', '4096']
-    ports:
-      - "127.0.0.1:4096:4096"
+    expose:
+      - "4096"
     environment:
       OPENCODE_SERVER_USERNAME: ${OPENCODE_SERVER_USERNAME:-opencode}
       OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD}

@@ -23,7 +23,7 @@ OPENCODE_PROJECT_DIR=./example
 docker compose up -d --build
 ```
 
-Open `http://localhost:4096`.
+The web UI is exposed only to other Docker containers on port `4096`.
 
 ## SSH Key
 
